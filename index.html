@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Wellness Care Pharma</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#f7faf8;
+    color:#333;
+}
+
+.topbar{
+    background:#087f5b;
+    color:white;
+    text-align:center;
+    padding:10px;
+    font-size:13px;
+}
+
+header{
+    background:white;
+    padding:18px 5%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    box-shadow:0 3px 15px #00000012;
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+.logo{
+    color:#087f5b;
+    font-size:22px;
+    font-weight:800;
+}
+
+.logo span{
+    color:#8e44ad;
+}
+
+nav{
+    display:flex;
+    flex-wrap:wrap;
+    gap:15px;
+}
+
+nav button{
+    border:none;
+    background:none;
+    font-size:13px;
+    font-weight:600;
+    cursor:pointer;
+    color:#333;
+}
+
+nav button:hover,
+nav button.active{
+    color:#087f5b;
+}
+
+.page{
+    display:none;
+    min-height:70vh;
+}
+
+.page.active{
+    display:block;
+}
+
+.hero{
+    min-height:480px;
+    background:linear-gradient(120deg,#e0f7eb,#f0e8ff);
+    display:flex;
+    align-items:center;
+    padding:60px 8%;
+}
+
+.hero-content{
+    max-width:650px;
+}
+
+.hero h1{
+    color:#087f5b;
+    font-size:48px;
+    line-height:1.3;
+    margin-bottom:20px;
+}
+
+.hero p{
+    color:#555;
+    line-height:1.8;
+    margin-bottom:25px;
+}
+
+.btn{
+    display:inline-block;
+    background:#087f5b;
+    color:white;
+    padding:12px 25px;
+    border:none;
+    border-radius:30px;
+    text-decoration:none;
+    cursor:pointer;
+    margin:5px;
+    transition:.3s;
+}
+
+.btn:hover{
+    background:#065f46;
+    transform:translateY(-3px);
+}
+
+.page-heading{
+    background:linear-gradient(120deg,#e0f7eb,#f0e8ff);
+    padding:65px 8%;
+    text-align:center;
+}
+
+.page-heading h1{
+    color:#087f5b;
+    font-size:38px;
+}
+
+.page-heading p{
+    margin-top:10px;
+    color:#555;
+}
+
+.section{
+    padding:60px 8%;
+}
+
+.title{
+    text-align:center;
+    color:#087f5b;
+    font-size:30px;
+    margin-bottom:30px;
+}
+
+.text{
+    max-width:800px;
+    margin:auto;
+    text-align:center;
+    line-height:1.9;
+    color:#666;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+}
+
+.card{
+    background:white;
+    padding:28px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 5px 20px #0000000c;
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-7px);
+}
+
+.icon{
+    font-size:42px;
+    margin-bottom:15px;
+}
+
+.card h3{
+    color:#087f5b;
+    margin-bottom:10px;
+}
+
+.card p{
+    color:#666;
+    font-size:14px;
+    line-height:1.7;
+}
+
+.card button{
+    background:#087f5b;
+    color:white;
+    padding:10px 20px;
+    border:none;
+    border-radius:25px;
+    margin-top:15px;
+    cursor:pointer;
+}
+
+.search{
+    width:100%;
+    max-width:500px;
+    display:block;
+    margin:0 auto 30px;
+    padding:14px 20px;
+    border:1px solid #ddd;
+    border-radius:30px;
+    font-size:15px;
+}
+
+.form-box{
+    max-width:650px;
+    margin:30px auto;
+    background:white;
+    padding:35px;
+    border-radius:15px;
+    box-shadow:0 5px 20px #00000010;
+}
+
+.form-box h2{
+    color:#087f5b;
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.form-box label{
+    display:block;
+    margin-top:15px;
+    font-weight:600;
+}
+
+.form-box input,
+.form-box textarea,
+.form-box select{
+    width:100%;
+    padding:13px;
+    margin-top:7px;
+    border:1px solid #ddd;
+    border-radius:8px;
+}
+
+.form-box button{
+    width:100%;
+    margin-top:22px;
+    padding:14px;
+    background:#087f5b;
+    color:white;
+    border:none;
+    border-radius:30px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+.cart-item{
+    background:white;
+    padding:15px;
+    margin:12px 0;
+    border-radius:10px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+}
+
+.remove{
+    background:#e74c3c;
+    color:white;
+    border:none;
+    padding:7px 12px;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+.delivery{
+    background:linear-gradient(120deg,#087f5b,#13a878);
+    color:white;
+    text-align:center;
+    padding:50px 20px;
+    margin:40px 8%;
+    border-radius:15px;
+}
+
+.delivery h2{
+    font-size:30px;
+    margin-bottom:15px;
+}
+
+.contact-box{
+    max-width:700px;
+    background:white;
+    padding:35px;
+    margin:auto;
+    border-radius:15px;
+    box-shadow:0 5px 20px #00000010;
+    line-height:2;
+}
+
+footer{
+    background:#123d32;
+    color:white;
+    text-align:center;
+    padding:35px 15px;
+}
+
+footer h2{
+    color:#9ff0c9;
+    margin-bottom:10px;
+}
+
+footer p{
+    font-size:13px;
+    margin:7px;
+}
+
+.whatsapp{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    background:#25d366;
+    color:white;
+    padding:13px 18px;
+    border-radius:30px;
+    text-decoration:none;
+    font-weight:bold;
+    z-index:200;
+}
+
+@media(max-width:850px){
+    header{
+        flex-direction:column;
+        gap:15px;
+    }
+    nav{
+        justify-content:center;
+    }
+    .grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:550px){
+    .grid{
+        grid-template-columns:1fr;
+    }
+    .hero h1{
+        font-size:34px;
+    }
+    .page-heading h1{
+        font-size:29px;
+    }
+    .section{
+        padding:40px 5%;
+    }
+    .form-box,.contact-box{
+        padding:20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+OPEN 24 HOURS | HOME DELIVERY AVAILABLE
+</div>
+
+<header>
+
+<div class="logo">✚ Wellness Care <span>Pharma</span></div>
+
+<nav>
+<button class="active" onclick="showPage('home',this)">Home</button>
+<button onclick="showPage('about',this)">About</button>
+<button onclick="showPage('products',this)">Products</button>
+<button onclick="showPage('services',this)">Services</button>
+<button onclick="showPage('booking',this)">Booking</button>
+<button onclick="showPage('cart',this)">Cart (<span id="cart-count">0</span>)</button>
+<button onclick="showPage('contact',this)">Contact</button>
+</nav>
+
+</header>
+
+<!-- HOME PAGE -->
+<div class="page active" id="home">
+
+<section class="hero">
+<div class="hero-content">
+
+<h1>Your Health,<br>Our Priority!</h1>
+
+<p>
+Welcome to Wellness Care Pharma.
+Your trusted healthcare partner in Balewadi, Pune.
+We care for your health with quality service
+and 24/7 medical assistance.
+</p>
+
+<button class="btn" onclick="showPage('products')">Explore Products</button>
+
+<button class="btn" onclick="showPage('booking')">Book Online</button>
+
+</div>
+</section>
+
+<section class="section">
+
+<h2 class="title">Welcome to Wellness Care Pharma</h2>
+
+<p class="text">
+Health • Care • Happiness
+
+We are committed to providing healthcare essentials
+and helpful pharmacy services to our customers.
+Our pharmacy is open 24 hours with home delivery available.
+</p>
+
+</section>
+
+<section class="section">
+
+<h2 class="title">Why Choose Us?</h2>
+
+<div class="grid">
+
+<div class="card">
+<div class="icon">💊</div>
+<h3>Healthcare Products</h3>
+<p>Healthcare essentials and pharmacy products.</p>
+</div>
+
+<div class="card">
+<div class="icon">🚚</div>
+<h3>Home Delivery</h3>
+<p>Home delivery available in our service area.</p>
+</div>
+
+<div class="card">
+<div class="icon">⏰</div>
+<h3>24/7 Service</h3>
+<p>Our pharmacy is open 24 hours.</p>
+</div>
+
+</div>
+</section>
+
+<div class="delivery">
+<h2>Your Health Matters!</h2>
+<p>Wellness Care Pharma – Always Here for Your Health.</p>
+<button class="btn" onclick="showPage('booking')">Book Your Order</button>
+</div>
+
+</div>
+
+<!-- ABOUT PAGE -->
+<div class="page" id="about">
+
+<div class="page-heading">
+<h1>About Our Pharmacy</h1>
+<p>Health • Care • Happiness</p>
+</div>
+
+<section class="section">
+
+<h2 class="title">Who We Are</h2>
+
+<p class="text">
+Wellness Care Pharma is a healthcare pharmacy located
+in Balewadi, Pune.
+
+We aim to provide healthcare products, personal care
+essentials and pharmacy services to our customers.
+
+Our focus is customer satisfaction, convenience
+and responsible pharmacy services.
+</p>
+
+</section>
+
+<section class="section">
+
+<h2 class="title">Our Mission</h2>
+
+<p class="text">
+Our mission is to make healthcare essentials accessible
+and provide helpful pharmacy services to our community.
+</p>
+
+</section>
+
+<section class="section">
+
+<h2 class="title">Our Information</h2>
+
+<div class="grid">
+
+<div class="card">
+<div class="icon">🏥</div>
+<h3>Our Pharmacy</h3>
+<p>Wellness Care Pharma</p>
+</div>
+
+<div class="card">
+<div class="icon">👨‍⚕️</div>
+<h3>Owner</h3>
+<p>Omkar Rajesh Wade</p>
+</div>
+
+<div class="card">
+<div class="icon">📍</div>
+<h3>Location</h3>
+<p>Balewadi, Pune</p>
+</div>
+
+</div>
+</section>
+</div>
+
+<!-- PRODUCTS PAGE -->
+<div class="page" id="products">
+
+<div class="page-heading">
+<h1>Our Products</h1>
+<p>Explore Our Healthcare Categories</p>
+</div>
+
+<section class="section">
+
+<input type="text" id="search" class="search"
+placeholder="Search products..." onkeyup="searchProducts()">
+
+<div class="grid">
+
+<div class="card product">
+<div class="icon">💊</div>
+<h3>Healthcare Products</h3>
+<p>Ask our pharmacist about availability.</p>
+<button onclick="addToCart('Healthcare Products')">Add to Cart</button>
+</div>
+
+<div class="card product">
+<div class="icon">🍼</div>
+<h3>Baby Care</h3>
+<p>Baby care and hygiene essentials.</p>
+<button onclick="addToCart('Baby Care')">Add to Cart</button>
+</div>
+
+<div class="card product">
+<div class="icon">🧴</div>
+<h3>Personal Care</h3>
+<p>Personal hygiene products.</p>
+<button onclick="addToCart('Personal Care')">Add to Cart</button>
+</div>
+
+<div class="card product">
+<div class="icon">🩹</div>
+<h3>First Aid</h3>
+<p>First aid essentials.</p>
+<button onclick="addToCart('First Aid')">Add to Cart</button>
+</div>
+
+<div class="card product">
+<div class="icon">🌡️</div>
+<h3>Health Devices</h3>
+<p>Health monitoring equipment.</p>
+<button onclick="addToCart('Health Devices')">Add to Cart</button>
+</div>
+
+<div class="card product">
+<div class="icon">🩺</div>
+<h3>Medical Equipment</h3>
+<p>General medical supplies.</p>
+<button onclick="addToCart('Medical Equipment')">Add to Cart</button>
+</div>
+
+</div>
+</section>
+</div>
+
+<!-- SERVICES PAGE -->
+<div class="page" id="services">
+
+<div class="page-heading">
+<h1>Our Services</h1>
+<p>Healthcare Services for Everyone</p>
+</div>
+
+<section class="section">
+
+<div class="grid">
+
+<div class="card">
+<div class="icon">🚚</div>
+<h3>Home Delivery</h3>
+<p>Home delivery is available. Contact us to confirm your location.</p>
+</div>
+
+<div class="card">
+<div class="icon">⏰</div>
+<h3>24/7 Pharmacy</h3>
+<p>Our pharmacy is open 24 hours a day.</p>
+</div>
+
+<div class="card">
+<div class="icon">📱</div>
+<h3>Online Booking</h3>
+<p>Send your booking request through our website.</p>
+</div>
+
+<div class="card">
+<div class="icon">💊</div>
+<h3>Medicine Enquiry</h3>
+<p>Contact our pharmacy to check medicine availability.</p>
+</div>
+
+<div class="card">
+<div class="icon">💚</div>
+<h3>Customer Support</h3>
+<p>We are committed to helpful customer service.</p>
+</div>
+
+<div class="card">
+<div class="icon">🏥</div>
+<h3>Healthcare Essentials</h3>
+<p>Explore personal care and medical essentials.</p>
+</div>
+
+</div>
+</section>
+
+</div>
+
+<!-- BOOKING PAGE -->
+<div class="page" id="booking">
+
+<div class="page-heading">
+<h1>Online Booking
+    Booking successful!
+</h1 >
+<p>Book Healthcare Products from Your Home</p>
+</div>
+
+<section class="section">
+
+<form class="form-box" onsubmit="submitBooking(event)">
+
+<h2>Book Your Order</h2>
+
+<label>Customer Name</label>
+<input type="text" id="customerName" required placeholder="Enter your full name">
+
+<label>Mobile Number</label>
+<input type="tel" id="mobile" required pattern="[0-9]{10}" maxlength="10" placeholder="10 digit mobile number">
+
+<label>Product Category</label>
+<select id="product" required>
+<option value="">Select Category</option>
+<option>Medicines</option>
+<option>Baby Care</option>
+<option>Personal Care</option>
+<option>First Aid</option>
+<option>Medical Equipment</option>
+<option>Other</option>
+</select>
+
+<label>Product Name and Quantity</label>
+<textarea id="details" rows="4" required placeholder="Enter product details and quantity"></textarea>
+
+<label>Delivery Address</label>
+<textarea id="address" rows="3" required placeholder="Enter complete address"></textarea>
+
+<label>Payment Preference</label>
+<select id="payment" required>
+<option value="">Select Payment Method</option>
+<option>Cash on Delivery (subject to confirmation)</option>
+<option>Online Payment (to be arranged by pharmacy)</option>
+</select>
+
+<button type="submit">Submit Booking on WhatsApp</button>
+
+</form>
+
+</section>
+</div>
+
+<!-- CART PAGE -->
+<div class="page" id="cart">
+
+<div class="page-heading">
+<h1>Shopping Cart</h1>
+<p>Your Selected Products</p>
+</div>
+
+<section class="section">
+
+<h2 class="title">Your Cart Items</h2>
+
+<div id="cart-items"></div>
+
+<div style="text-align:center;margin-top:25px;">
+
+<button class="btn" onclick="clearCart()">Clear Cart</button>
+
+<button class="btn" onclick="showPage('booking')">Continue to Booking</button>
+
+<button class="btn" onclick="showPage('products')">Continue Shopping</button>
+
+</div>
+
+</section>
+</div>
+
+<!-- CONTACT PAGE -->
+<div class="page" id="contact">
+
+<div class="page-heading">
+<h1>Contact Us</h1>
+<p>We Are Always Happy to Help You</p>
+</div>
+
+<section class="section">
+
+<div class="contact-box">
+
+<h2 style="color:#087f5b;text-align:center;margin-bottom:20px;">
+Wellness Care Pharma
+</h2>
+
+<p><b>Owner:</b> Omkar Rajesh Wade</p>
+
+<p><b>Phone:</b>
+<a href="tel:9697717878">9697717878</a></p>
+
+<p><b>Alternate Phone:</b>
+<a href="tel:9172428675">9172428675</a></p>
+
+<p><b>Opening Hours:</b> 24 Hours / 7 Days</p>
+
+<p><b>Home Delivery:</b> Available</p>
+
+<p><b>Address:</b><br>
+Shop No. D-5, Kundan Espacio,<br>
+Opp. Angel Plaza, Near Madhuban Society,<br>
+Balewadi, Pune – 411045.
+</p>
+
+<div style="text-align:center;margin-top:20px;">
+
+<a href="tel:9697717878" class="btn">Call Now</a>
+
+<a href="https://www.google.com/maps/search/?api=1&query=Wellness+Care+Pharma+Balewadi+Pune"
+target="_blank" class="btn">View Location</a>
+
+</div>
+
+</div>
+</section>
+</div>
+
+<!-- FOOTER -->
+<footer>
+<h2>✚ Wellness Care Pharma</h2>
+<p>Health • Care • Happiness</p>
+<p>Balewadi, Pune – 411045</p>
+<p>Open 24 Hours | Home Delivery Available</p>
+<p>Contact: 9697717878</p>
+<p>© 2026 All Rights Reserved.</p>
+</footer>
+
+<a class="whatsapp" href="https://wa.me/919697717878" target="_blank">
+WhatsApp Us
+</a>
+
+<script>
+
+// PAGE NAVIGATION
+
+function showPage(page,button){
+
+    document.querySelectorAll('.page').forEach(function(p){
+        p.classList.remove('active');
+    });
+
+    document.getElementById(page).classList.add('active');
+
+    document.querySelectorAll('nav button').forEach(function(b){
+        b.classList.remove('active');
+    });
+
+    if(button){
+        button.classList.add('active');
+    } else {
+        document.querySelectorAll('nav button').forEach(function(b){
+            if(b.getAttribute('onclick').includes("'" + page + "'")){
+                b.classList.add('active');
+            }
+        });
+    }
+
+    window.scrollTo(0,0);
+
+    if(page === 'cart'){
+        displayCart();
+    }
+}
+
+
+// CART
+
+function addToCart(product){
+
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+    cart.push(product);
+
+    localStorage.setItem('cart',JSON.stringify(cart));
+
+    updateCount();
+
+    alert(product + ' added to cart!');
+
+}
+
+function updateCount(){
+
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+    document.getElementById('cart-count').innerText = cart.length;
+
+}
+
+function displayCart(){
+
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+    let box = document.getElementById('cart-items');
+
+    if(cart.length === 0){
+        box.innerHTML = '<p style="text-align:center;">Your cart is empty.</p>';
+        return;
+    }
+
+    box.innerHTML = '';
+
+    cart.forEach(function(item,index){
+
+        box.innerHTML += `
+        <div class="cart-item">
+            <span>${item}</span>
+            <button class="remove" onclick="removeItem(${index})">Remove</button>
+        </div>`;
+
+    });
+
+}
+
+function removeItem(index){
+
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+    cart.splice(index,1);
+
+    localStorage.setItem('cart',JSON.stringify(cart));
+
+    displayCart();
+
+    updateCount();
+
+}
+
+function clearCart(){
+
+    localStorage.removeItem('cart');
+
+    displayCart();
+
+    updateCount();
+
+}
+
+
+// SEARCH
+
+function searchProducts(){
+
+    let input = document.getElementById('search').value.toLowerCase();
+
+    document.querySelectorAll('.product').forEach(function(card){
+
+        card.style.display =
+        card.innerText.toLowerCase().includes(input) ? '' : 'none';
+
+    });
+
+}
+
+
+// BOOKING
+
+function submitBooking(event){
+
+    event.preventDefault();
+
+    let name = document.getElementById('customerName').value.trim();
+    let mobile = document.getElementById('mobile').value.trim();
+    let product = document.getElementById('product').value;
+    let details = document.getElementById('details').value.trim();
+    let address = document.getElementById('address').value.trim();
+    let payment = document.getElementById('payment').value;
+
+    if(!/^[0-9]{10}$/.test(mobile)){
+        alert('Enter valid 10 digit mobile number.');
+        return;
+    }
+
+    let message =
+    "NEW BOOKING - WELLNESS CARE PHARMA\n\n" +
+    "Name: " + name + "\n" +
+    "Mobile: " + mobile + "\n" +
+    "Category: " + product + "\n" +
+    "Details: " + details + "\n" +
+    "Address: " + address + "\n" +
+    "Payment Preference: " + payment;
+
+    let url = "https://wa.me/919697717878?text=" + encodeURIComponent(message);
+
+    window.open(url,'_blank');
+
+}
+
+updateCount();
+
+</script>
+
+</body>
+</html>
